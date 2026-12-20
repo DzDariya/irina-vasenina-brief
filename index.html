@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Персональная интерактивная веб-анкета Ирины Васениной для разработки сайта-портфолио.">
+  <meta name="theme-color" content="#F1EFE7">
+  <title>Ирина Васенина — анкета для разработки сайта-портфолио</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Компактная шапка: смартфоны и портретные планшеты -->
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <div>
+          <p class="mobile-eyebrow">Персональный проект</p>
+          <p class="mobile-name">Ирина Васенина</p>
+        </div>
+        <span class="mobile-step" id="mobile-step">01 / 06</span>
+      </div>
+      <p class="mobile-role">Дизайнер интерьеров · инженер-строитель</p>
+      <div class="mobile-current">
+        <span class="mobile-current-label" id="mobile-section">О вас</span>
+        <span class="mobile-current-note" id="mobile-section-note">раздел анкеты</span>
+      </div>
+      <div class="mobile-progress-track" aria-hidden="true">
+        <div class="mobile-progress-value" id="mobile-progress"></div>
+      </div>
+    </header>
+
+    <!-- Декоративный фрагмент утверждённого фона -->
+    <div class="mobile-hero" aria-hidden="true"></div>
+
+    <!-- Левая презентационная панель -->
+    <section class="presentation" aria-label="Персональный проект">
+      <p class="project-label">Персональный<br>проект</p>
+
+      <div class="client-identity">
+        <h1 class="client-name">Ирина<br>Васенина</h1>
+        <p class="client-role">Дизайнер интерьеров<br>инженер-строитель</p>
+      </div>
+
+      <p class="project-purpose">Бриф на разработку<br>сайта-портфолио</p>
+    </section>
+
+    <!-- Центральная навигационная панель -->
+    <nav class="section-nav" aria-label="Разделы анкеты">
+      <ol id="nav-list"></ol>
+    </nav>
+
+    <!-- Правая рабочая область -->
+    <main class="workspace" id="main-content">
+      <div class="workspace-top" aria-hidden="true">
+        <span>Этап подготовки</span>
+        <span class="top-sep">/</span>
+        <span class="top-accent">Бриф</span>
+      </div>
+
+      <div class="workspace-body" id="workspace-body">
+        <header class="section-head">
+          <h2 class="section-title" id="section-title">Давайте познакомимся</h2>
+          <p class="section-lead" id="section-lead"></p>
+
+          <div class="progress" id="progress" role="progressbar" aria-label="Заполнение анкеты"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Заполнено 0%">
+            <span class="progress-label" id="step-label">Шаг 1 из 6</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-value" id="progress-value"></div>
+            </div>
+            <span class="progress-percent" id="percent-label">0%</span>
+          </div>
+        </header>
+
+        <div class="section-content" id="section-content"></div>
+        <div class="review-content" id="review-content" hidden></div>
+      </div>
+
+      <footer class="workspace-footer">
+        <div class="draft-cluster">
+          <button class="draft-save" type="button" id="draft-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <path d="M12 3v11"/>
+              <path d="m7.5 10 4.5 4.5 4.5-4.5"/>
+              <path d="M4 17v3h16v-3"/>
+            </svg>
+            Сохранить черновик
+          </button>
+          <button class="draft-status" type="button" id="draft-status"
+                  aria-haspopup="dialog" aria-label="Управление черновиком"
+                  title="Черновик не сохранён">
+            <span class="draft-status-dot" aria-hidden="true"></span>
+            <span class="draft-status-text" id="draft-status-text" aria-live="polite">Черновик не сохранён</span>
+          </button>
+          <button class="footer-link" type="button" id="help-btn" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7v.5"/>
+              <path d="M12 17h.01"/>
+            </svg>
+            Как заполнить
+          </button>
+        </div>
+
+        <a class="developer-credit"
+           href="https://dzdariya.github.io/"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Разработчик проекта — Дарья Иванова. Ссылка откроется в новой вкладке.">
+          <span class="developer-caption">Разработчик проекта</span>
+          <span class="developer-plate">
+            <img src="assets/images/brand-lockup.png" alt="Дарья Иванова" width="1638" height="576">
+          </span>
+        </a>
+
+        <div class="footer-actions">
+          <button class="btn btn-ghost" type="button" id="back-btn" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <path d="M20 12H5"/><path d="m11 6-6 6 6 6"/>
+            </svg>
+            Назад
+          </button>
+          <button class="btn btn-primary" type="button" id="next-btn">
+            Далее
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+              <path d="M4 12h15"/><path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Авторская подпись в подвале страницы (компактная компоновка) -->
+  <a class="mobile-credit"
+     href="https://dzdariya.github.io/"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Разработчик проекта — Дарья Иванова. Ссылка откроется в новой вкладке.">
+    <span class="developer-caption">Разработчик проекта</span>
+    <span class="developer-plate">
+      <img src="assets/images/brand-lockup.png" alt="Дарья Иванова" width="1638" height="576">
+    </span>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Модальные окна: черновик, восстановление, подтверждения, отправка -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть окно">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-actions" id="modal-actions"></footer>
+    </div>
+  </div>
+
+  <script src="survey-data.js"></script>
+  <script>window.BRIEF_SEND_CONFIG = { endpoint: "https://script.google.com/macros/s/AKfycbyOWg9X099-0rb3y8S90dxbBp5tKOAuHbuEssRZeXq6b1b4iCWn_IGl-ZvQ9xy3Jwiu/exec" };</script>
+  <script src="script.js"></script>
+</body>
+</html>
