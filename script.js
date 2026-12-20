@@ -1653,7 +1653,7 @@
         h("p", { class: "modal-text" }, "Отвечайте в удобном темпе. Обязательные вопросы отмечены звёздочкой; остальные можно пропустить и вернуться позже."),
         h("p", { class: "modal-text" }, "Черновик сохраняется автоматически в этом браузере на этом устройстве. Если закрыть браузер, при следующем открытии появится предложение продолжить заполнение. Между устройствами черновик не переносится автоматически: используйте «Скачать копию» и «Восстановить из файла» в меню черновика."),
         h("p", { class: "modal-text" }, "После шестого раздела откроется экран проверки: там можно вернуться к любому разделу, скачать ответы в JSON или Markdown и отправить анкету."),
-        h("p", { class: "modal-text modal-text--muted" }, "Предварительно заполненные ответы можно свободно менять. Контакты попадут на будущий сайт только с вашего отдельного согласия.")
+        h("p", { class: "modal-text modal-text--muted" }, "Любой ответ можно изменить до отправки. Контакты попадут на будущий сайт только с вашего отдельного согласия.")
       ],
       actions: [
         h("button", { class: "btn btn-primary", type: "button", onclick: function () { closeModal(true); } }, "Понятно")
@@ -1775,7 +1775,7 @@
       projectId: "irina-vasenina-brief",
       survey: payload.survey,
       surveyVersion: payload.version,
-      client: "ТЕСТОВЫЙ ЗАКАЗЧИК",
+      client: "Ирина Васенина",
       submissionId: state.submission.id || null,
       createdAt: state.submission.createdAt || null,
       exportedAt: new Date().toISOString(),
@@ -1841,7 +1841,7 @@
     var lines = [];
     lines.push("# " + DATA.title);
     lines.push("");
-    lines.push("- Заказчик: ТЕСТОВЫЙ ЗАКАЗЧИК");
+    lines.push("- Заказчик: Ирина Васенина");
     lines.push("- Дата формирования: " + formatDateTime(new Date()));
     lines.push("- Версия анкеты: " + DATA.version);
     if (state.submission.id) lines.push("- Идентификатор анкеты: " + state.submission.id);
@@ -1997,6 +1997,8 @@
     });
   }
 
+  var CONSENT_VERSION = "2026-12-20";
+
   function buildSubmissionPayload() {
     var answers = buildAnswersExport();
     return {
@@ -2004,10 +2006,11 @@
       schemaVersion: 1,
       submissionId: ensureSubmissionId(),
       surveyVersion: DATA.version,
-      project: "ТЕСТОВАЯ АНКЕТА: ручное тестирование",
-      client: "ТЕСТОВЫЙ ЗАКАЗЧИК",
+      project: DATA.title,
+      client: "Ирина Васенина",
       createdAt: state.submission.createdAt,
       sentAt: new Date().toISOString(),
+      consent: { given: true, at: new Date().toISOString(), textVersion: CONSENT_VERSION },
       progress: answers.progress,
       sections: answers.sections
     };
@@ -2033,9 +2036,22 @@
     var confirmBtn = h("button", {
       class: "btn btn-primary",
       type: "button",
-      disabled: adapter.mode === "disabled",
+      disabled: true,
       onclick: function () { performSend(); }
     }, adapter.mode === "disabled" ? "Отправка не подключена" : "Отправить анкету");
+
+    var consentBox = h("input", { type: "checkbox", id: "send-consent" });
+    var consentLabel = h("label", { class: "consent-check", for: "send-consent" },
+      consentBox,
+      h("span", null, "Я даю согласие на обработку моих ответов для подготовки сайта-портфолио.")
+    );
+    var consentNotice = h("details", { class: "consent-notice" },
+      h("summary", null, "Как обрабатываются мои данные"),
+      h("p", null, "Ответы используются только для разработки сайта-портфолио Ирины Васениной. Черновик хранится в этом браузере на этом устройстве. После отправки ответы сохраняются в закрытой Google Таблице разработчика; публичного доступа к ним нет. Используются сервисы Google, поэтому данные могут обрабатываться за пределами Российской Федерации: вопросы локализации и трансграничной передачи ещё не урегулированы. Контакты публикуются только с отдельного согласия. Черновик можно удалить в анкете, а удаление отправленных данных можно запросить у разработчика.")
+    );
+    consentBox.addEventListener("change", function () {
+      confirmBtn.disabled = !consentBox.checked || adapter.mode === "disabled";
+    });
 
     openModal({
       title: "Отправить анкету?",
@@ -2046,7 +2062,9 @@
           : adapter.mode === "disabled"
             ? "Отправка ещё не подключена. Ответы можно скачать в JSON или Markdown."
             : "Ответы будут отправлены на сервер проекта."),
-        h("p", { class: "modal-text modal-text--muted" }, "Повторная отправка не создаст дубликат: анкета имеет уникальный идентификатор.")
+        h("p", { class: "modal-text modal-text--muted" }, "Повторная отправка не создаст дубликат: анкета имеет уникальный идентификатор."),
+        consentNotice,
+        consentLabel
       ],
       actions: [
         h("button", { class: "btn btn-ghost", type: "button", onclick: function () { closeModal(true); } }, "Отмена"),
